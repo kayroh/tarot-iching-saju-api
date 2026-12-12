@@ -1,5 +1,7 @@
 # AI Tarot, I Ching & Saju API + MCP
 
+[![mcptry](https://mcptry.com/badge/io.github.kayroh/tarot-iching-saju)](https://mcptry.com/servers/io.github.kayroh/tarot-iching-saju)
+
 Divination building blocks for apps, chatbots and AI agents, built on curated data instead of made-up meanings.
 
 - **Tarot in 8 languages** (en, ko, ja, zh, vi, es, fr, hi): 78 Rider-Waite cards with upright/reversed keywords, meanings, advice and images; 10 spreads with on-screen layout coordinates; random draws; a daily major arcana; AI readings.
