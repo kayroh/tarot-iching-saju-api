@@ -13,7 +13,7 @@ The same engine powers our own apps (Sphere Tarot, I Ching 64, Saju analyzer).
 | You want | Use | Free tier |
 | --- | --- | --- |
 | A REST API with an API key | [RapidAPI](https://rapidapi.com/%EB%85%B8%EA%B6%8C%ED%98%95/api/saju-i-ching-tarot) | 500 requests + 10 AI readings / month |
-| An MCP server for Claude, Cursor, VS Code or any agent | [Apify MCP](#mcp-claude-cursor-vs-code) | Apify's free monthly credit |
+| An MCP server for Claude, Cursor, VS Code or any agent | [Remote MCP](#mcp-claude-cursor-vs-code) with an Apify token | Apify's free monthly credit |
 | Pay per result, batch jobs, no subscription | [Apify Actor](https://apify.com/lydiatree/ai-tarot-saju-iching) | Apify's free monthly credit |
 
 ## REST quick start (RapidAPI)
@@ -30,18 +30,22 @@ More in [examples/](examples): draw then read in JavaScript, I Ching casting in 
 
 ## MCP (Claude, Cursor, VS Code)
 
-The API is available as MCP tools through Apify's hosted MCP server. Sign in with your Apify account (OAuth) when your client asks.
+Remote MCP server (streamable HTTP). Listing the 15 tools needs no credentials; running a tool needs one of:
+
+- **Apify API token** (pay per result, no subscription): `Authorization: Bearer <APIFY_TOKEN>`. Get a token at [Apify Console](https://console.apify.com/settings/integrations). Each call runs our [Apify Actor](https://apify.com/lydiatree/ai-tarot-saju-iching) and is billed by Apify.
+- **Lydiatree API key** (direct plans): `X-API-Key: <KEY>`.
 
 **Server URL**
 
 ```
-https://mcp.apify.com/?tools=lydiatree/ai-tarot-saju-iching
+https://lydiatree-api-server.onrender.com/mcp
 ```
 
-**Claude Desktop / Claude Code**
+**Claude Code**
 
 ```bash
-claude mcp add --transport http divination "https://mcp.apify.com/?tools=lydiatree/ai-tarot-saju-iching"
+claude mcp add --transport http divination https://lydiatree-api-server.onrender.com/mcp \
+  --header "Authorization: Bearer $APIFY_TOKEN"
 ```
 
 **Cursor / VS Code (`mcp.json`)**
@@ -50,13 +54,14 @@ claude mcp add --transport http divination "https://mcp.apify.com/?tools=lydiatr
 {
   "mcpServers": {
     "divination": {
-      "url": "https://mcp.apify.com/?tools=lydiatree/ai-tarot-saju-iching"
+      "url": "https://lydiatree-api-server.onrender.com/mcp",
+      "headers": { "Authorization": "Bearer YOUR_APIFY_TOKEN" }
     }
   }
 }
 ```
 
-Clients without OAuth can send `Authorization: Bearer <APIFY_TOKEN>` instead.
+You can also use Apify's own MCP server with OAuth sign-in: `https://mcp.apify.com/?tools=lydiatree/ai-tarot-saju-iching`.
 
 Then ask your agent things like:
 

@@ -3,16 +3,22 @@
   "name": "io.github.kayroh/tarot-iching-saju",
   "title": "AI Tarot, I Ching & Saju",
   "description": "Tarot in 8 languages, I Ching and Korean Saju: cards, spreads, hexagrams, charts and AI readings.",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "websiteUrl": "https://github.com/kayroh/tarot-iching-saju-api",
   "remotes": [
     {
       "type": "streamable-http",
-      "url": "https://mcp.apify.com/?tools=lydiatree/ai-tarot-saju-iching",
+      "url": "https://lydiatree-api-server.onrender.com/mcp",
       "headers": [
         {
           "name": "Authorization",
-          "description": "Bearer <APIFY_TOKEN>. Not needed if your client signs in with OAuth.",
+          "description": "Bearer <APIFY_TOKEN>: pay per result through Apify (https://apify.com/lydiatree/ai-tarot-saju-iching). Listing tools needs no credentials.",
+          "isRequired": false,
+          "isSecret": true
+        },
+        {
+          "name": "X-API-Key",
+          "description": "Lydiatree API key for direct customers (instead of an Apify token).",
           "isRequired": false,
           "isSecret": true
         }
