@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.kayroh/tarot-iching-saju",
   "title": "AI Tarot, I Ching & Saju",
-  "description": "Tarot in 8 languages, I Ching (en/ko) and Korean Saju: cards, spreads, draws, hexagrams, charts, AI readings.",
+  "description": "Tarot in 8 languages, I Ching and Korean Saju: cards, spreads, hexagrams, charts and AI readings.",
   "version": "2.0.0",
   "websiteUrl": "https://github.com/kayroh/tarot-iching-saju-api",
   "remotes": [
@@ -18,5 +18,9 @@
         }
       ]
     }
-  ]
+  ],
+  "repository": {
+    "url": "https://github.com/kayroh/tarot-iching-saju-api",
+    "source": "github"
+  }
 }
