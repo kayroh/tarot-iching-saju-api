@@ -99,6 +99,10 @@ Failed calls are not counted. AI readings take about 5-20 seconds.
 - **Rules in code.** Changing-line rules for the I Ching, and chart strength, useful element and structure for Saju, are computed in code. The model explains; it does not decide.
 - **Layout-ready.** Spreads include x/y coordinates and rotation for each position, so you can render the table directly.
 
+## Companion book
+
+The I Ching texts and changing-line rules behind this API are also published as a book: **[The I Ching Reading Guide: How to Cast, Read and Interpret All 64 Hexagrams](https://www.amazon.com/dp/B0HWJPFGNV)** (Kindle and paperback). It covers the three-coin method, changing lines and the relating hexagram, Zhu Xi's reading rules, and all 64 hexagrams with the original Chinese text.
+
 ## Contact
 
 Lydiatree · Questions and custom plans: open an issue in this repository.
